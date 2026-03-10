@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviary Ink | Custom Art, Murals & Graphic Design in NY</title>
+  <meta name="description" content="Aviary Ink offers bespoke artistic services including custom murals, fine art, digital illustrations, and expert graphic design in New York, NY.">
+  <meta name="author" content="Aviary Ink">
+  <link rel="icon" href="favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: rgb(28, 163, 226);
+      --primary-light-color: rgb(118, 200, 238);
+      --primary-dark-color: rgb(19, 114, 158);
+      --warm-accent-color: hsla(35, 40%, 90%, 1);
+      --background-light-color: rgb(250, 249, 246);
+      --text-dark-color: rgb(40, 40, 40);
+      --text-light-color: rgb(255, 255, 255);
+      --gradient-overlay: rgba(10, 20, 30, 0.7);
+      --border-radius: 12px;
+      --shadow-medium: 0 4px 12px rgba(0,0,0,0.15);
+      --heading-font: 'Playfair Display', serif;
+      --body-font: 'Manrope', system-ui, sans-serif;
+      --heading-weight: 700;
+      --body-weight: 300;
+    }
+
+    body {
+      font-family: var(--body-font);
+      font-weight: var(--body-weight);
+      color: var(--text-dark-color);
+      background-color: var(--background-light-color);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--heading-font);
+      font-weight: var(--heading-weight);
+      color: var(--text-dark-color);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      border-radius: var(--border-radius);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-dark-color);
+      border-color: var(--primary-dark-color);
+      transform: scale(1.03);
+    }
+
+    .btn-accent {
+      background-color: var(--warm-accent-color);
+      color: var(--text-dark-color);
+      border: 1px solid var(--warm-accent-color);
+      border-radius: var(--border-radius);
+      transition: all 0.3s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--primary-light-color);
+      border-color: var(--primary-light-color);
+      color: var(--text-light-color);
+      transform: scale(1.03);
+    }
+
+    .navbar {
+      background-color: transparent;
+      transition: background-color 0.4s ease-in-out;
+    }
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-medium);
+    }
+    .navbar-brand, .nav-link {
+      color: var(--text-light-color) !important;
+      font-weight: var(--heading-weight);
+      transition: color 0.3s ease;
+    }
+    .navbar.scrolled .navbar-brand, .navbar.scrolled .nav-link {
+      color: var(--text-dark-color) !important;
+    }
+    .navbar .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    .hero-section {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      color: var(--text-light-color);
+      text-align: center;
+      padding: 10rem 0; /* spacious */
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-overlay);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      margin-bottom: 1rem;
+      color: var(--text-light-color);
+    }
+    .hero-content p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      margin-bottom: 2rem;
+      color: var(--warm-accent-color);
+      font-weight: var(--body-weight);
+    }
+
+    .section-spacing {
+      padding: 6rem 0; /* spacious */
+    }
+
+    .img-fluid-rounded {
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-medium);
+      transition: transform 0.3s ease;
+    }
+    .img-fluid-rounded:hover {
+      transform: scale(1.02);
+    }
+
+    .card {
+      border-radius: var(--border-radius);
+      border: none;
+      box-shadow: var(--shadow-medium);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    .card-img-top {
+      border-top-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
+    }
+    .icon-container {
+      width: 64px;
+      height: 64px;
+      background-color: var(--primary-light-color);
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .icon-container svg {
+      fill: var(--text-light-color);
+      width: 32px;
+      height: 32px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-medium);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .testimonial-card {
+      background-color: var(--text-light-color);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-medium);
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: scale(1.02);
+    }
+    .testimonial-card .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .testimonial-card.large {
+      grid-column: span 2;
+    }
+    @media (max-width: 767.98px) {
+      .testimonial-card.large {
+        grid-column: span 1;
+      }
+    }
+
+    /* Contact Form Styling */
+    .form-control {
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 0.75rem 1rem;
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(var(--primary-color), 0.25);
+    }
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background-color: var(--text-dark-color);
+      color: var(--text-light-color);
+      padding: 3rem 0;
+    }
+    footer a {
+      color: var(--primary-light-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer a:hover {
+      color: var(--warm-accent-color);
+    }
+
+    /* Cookie Consent Banner */
+    #cookieConsentBanner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--text-dark-color);
+        color: var(--text-light-color);
+        padding: 1rem 0;
+        text-align: center;
+        z-index: 1000;
+        display: none; /* Hidden by default */
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    #cookieConsentBanner p {
+        margin-bottom: 0.5rem;
+    }
+    #cookieConsentBanner button {
+        background-color: var(--primary-color);
+        color: var(--text-light-color);
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    #cookieConsentBanner button:hover {
+        background-color: var(--primary-dark-color);
+        transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+      <div class="container">
+        <a class="navbar-brand fs-4" href="#">Aviary Ink</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#studio">Studio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#gallery">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#clients">Clients</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-accent px-4 py-2" href="#contact">Commission Art</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main>
+<style>
+  #aviary-ink-terms-conditions {
+    padding-top: 7rem;
+  }
+</style>
+<section id="aviary-ink-terms-conditions">
+  <h2 style="font-size: 2.25rem; font-weight: 700; margin-top: 0; margin-bottom: 2rem; line-height: 1.2;">Terms and Conditions for Aviary Ink</h2>
+
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">Welcome to Aviary Ink! These Terms and Conditions govern your use of our website and services. By accessing or using our online platform, you agree to comply with and be bound by these terms. If you do not agree with any part of these terms, you must not use our services.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">1. Acceptance of Terms</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">By accessing and using our site and services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions, as well as our Privacy Policy. These terms apply to all visitors, users, and others who access or use our Service.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">2. Services Provided</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1rem; line-height: 1.6;">Aviary Ink specializes in artistic services, including but not limited to:</p>
+  <ul style="font-size: 1rem; list-style: disc; margin-left: 2rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">
+    <li style="margin-bottom: 0.5rem;">Custom artwork commissions</li>
+    <li style="margin-bottom: 0.5rem;">Murals</li>
+    <li style="margin-bottom: 0.5rem;">Graphic design</li>
+    <li style="margin-bottom: 0.5rem;">Fine art sales</li>
+    <li style="margin-bottom: 0.5rem;">Digital illustrations</li>
+  </ul>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">Details regarding specific services, pricing, and project timelines will be discussed and agreed upon separately for each project or sale.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">3. Intellectual Property</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">All content on this site, including text, graphics, logos, images, as well as the compilation thereof, and any software used on the site, is the property of Aviary Ink or its suppliers and protected by copyright and intellectual property laws. All artwork created by Aviary Ink, whether custom commissions or fine art sales, remains the intellectual property of Aviary Ink unless otherwise explicitly agreed upon in writing. Reproduction, distribution, or creation of derivative works based on our content or artwork without prior written consent is strictly prohibited.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">4. User Conduct</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">You agree to use our site and services only for lawful purposes and in a way that does not infringe the rights of, restrict or inhibit anyone else's use and enjoyment of this service. Prohibited behavior includes harassing or causing distress or inconvenience to any person, transmitting obscene or offensive content, or disrupting the normal flow of dialogue within our service.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">5. Orders and Payments</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1rem; line-height: 1.6;">For custom artwork and services, a detailed quote and contract will be provided for your approval. Payment terms, including deposits and final payments, will be outlined in the individual contract. For fine art sales, payment is typically required in full at the time of purchase. All prices are subject to change without notice.</p>
+  <ul style="font-size: 1rem; list-style: disc; margin-left: 2rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">
+    <li style="margin-bottom: 0.5rem;">Cancellations for custom projects are subject to the terms outlined in the specific project contract.</li>
+    <li style="margin-bottom: 0.5rem;">Refunds for fine art sales will be handled on a case-by-case basis and may be subject to return shipping costs.</li>
+  </ul>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">6. Disclaimers and Limitation of Liability</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1rem; line-height: 1.6;">Our service is provided on an "as is" and "as available" basis without any warranties of any kind, either express or implied. Aviary Ink does not warrant that the service will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">To the fullest extent permitted by applicable law, Aviary Ink shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the service.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">7. Governing Law</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">These Terms shall be governed and construed in accordance with the laws of the State of New York, United States, without regard to its conflict of law provisions.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">8. Changes to Terms</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms on this page. Your continued use of the service after any such changes constitutes your acceptance of the new Terms. It is your responsibility to review these Terms periodically for changes.</p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.3;">9. Contact Us</h3>
+  <p style="font-size: 1rem; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.6;">If you have any questions about these Terms and Conditions, please contact us:</p>
+  <ul style="font-size: 1rem; list-style: none; margin-left: 0; padding-left: 0; margin-top: 0; margin-bottom: 2rem; line-height: 1.6;">
+    <li style="margin-bottom: 0.5rem;">By mail: 725 Humboldt Street, New York, New York, 11222, USA</li>
+    <li style="margin-bottom: 0.5rem;">By phone: +14328708105</li>
+  </ul>
+</section>
+</main>
+<footer>
+    <div class="container text-center">
+      <p class="mb-2">&copy; 2024 Aviary Ink. All rights reserved.</p>
+      <p class="mb-3">Crafting visual stories in the heart of New York.</p>
+      <div class="mb-0">
+        <a href="./privacy.html" class="mx-2">Privacy Policy</a>
+        <a href="./tos.html" class="mx-2">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookieConsentBanner" class="py-3">
+    <div class="container d-flex flex-column flex-md-row justify-content-center align-items-center">
+        <p class="mb-2 mb-md-0 me-md-3">We use cookies to ensure you get the best experience on our website. By continuing to use this site, you agree to our use of cookies.</p>
+        <button id="acceptCookies">Accept</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Form validation
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+          }, false)
+        })
+    })()
+
+    // Cookie Consent Script
+    document.addEventListener('DOMContentLoaded', function() {
+        const consentBanner = document.getElementById('cookieConsentBanner');
+        const acceptButton = document.getElementById('acceptCookies');
+        const cookieName = 'consent_Aviary Ink_cookie_accepted'; // Unique cookie name
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+        }
+
+        if (!getCookie(cookieName)) {
+            consentBanner.style.display = 'block';
+        }
+
+        acceptButton.addEventListener('click', function() {
+            setCookie(cookieName, 'true', 30); // Cookie lasts for 30 days
+            consentBanner.style.display = 'none';
+        });
+    });
+  </script>
+</body>
+</html>
